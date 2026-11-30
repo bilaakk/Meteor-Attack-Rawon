@@ -106,7 +106,29 @@ void tampilanLoading() {
     }
 }
 
-//GAME
+// [TAMBAHAN] START
+
+void gambarStart() {
+    int baris, kolom;
+    getmaxyx(stdscr, baris, kolom);
+
+    const char *teks = "'START!'";
+
+    attron(COLOR_PAIR(2) | A_BOLD);
+    mvprintw(baris / 2, (kolom - strlen(teks)) / 2, "%s", teks);
+    attroff(COLOR_PAIR(2) | A_BOLD);
+}
+
+void tampilanStart() {
+    erase();            
+    gambarStart();
+    refresh();
+    napms(1500);
+    flushinp();         
+}
+
+
+//START
 
 bool cekTabrakan(Meteor meteor[], Pesawat &p) {
     for (int i = 0; i < MAX_METEOR; i++) {
@@ -203,10 +225,14 @@ int main() {
     curs_set(0);
     keypad(stdscr, TRUE);
 
+    start_color();                          // [TAMBAHAN]
+    init_pair(2, COLOR_RED, COLOR_BLACK);   // [TAMBAHAN]
+
     tampilanLoading();
     
     bool lagi = true;
     while (lagi) {
+        tampilanStart();
         int hasil = jalankanGame();
 
         if (hasil == KELUAR) {
