@@ -232,7 +232,7 @@ int main() {
     keypad(stdscr, TRUE);
 
     start_color();                          // [TAMBAHAN]
-    init_pair(2, COLOR_RED, COLOR_BLACK);   // [TAMBAHAN]
+    init_pair(2, COLOR_RED, COLOR_GREEN);   // [TAMBAHAN]
 
     tampilanLoading();
     

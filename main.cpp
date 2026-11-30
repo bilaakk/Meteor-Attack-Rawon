@@ -11,6 +11,14 @@ const int SKOR_MENANG = 20;
     const int MENANG = 1;
     const int KALAH = 2;
 
+// WAJAH
+
+const char* WAJAH = "(>.<)";
+const char* WAJAH_KALAH = "(x_x)";
+const int LW = strlen(WAJAH);
+
+
+
 // PESAWAT
 
 struct Pesawat {
@@ -19,7 +27,7 @@ struct Pesawat {
 };
 
 void initPesawat(Pesawat &p, int lebar, int tinggi) {
-    p.x = lebar / 2;
+    p.x = lebar / 2  - LW / 2; ;
     p.y = tinggi - 2;
 }
 
@@ -27,10 +35,12 @@ void gerakPesawat(Pesawat &p, int tombol, int lebar, int tinggi) {
     if (tombol == KEY_UP && p.y > 0) p.y--;
     if (tombol == KEY_DOWN && p.y < tinggi -1) p.y++;
     if (tombol == KEY_LEFT && p.x > 0) p.x--;
-    if (tombol == KEY_RIGHT && p.x < lebar -1) p.x++;
+    if (tombol == KEY_RIGHT && p.x < lebar -LW) p.x++;
 }
  void gambarPesawat(Pesawat &p) {
-    mvaddch(p.y, p.x, 'A');
+    attron(COLOR_PAIR(1) | A_BOLD);                 
+    mvprintw(p.y, p.x, "%s", WAJAH);
+    attroff(COLOR_PAIR(1) | A_BOLD);
  }
 
  //METEOR
@@ -108,13 +118,17 @@ void tampilanLoading() {
     }
 }
 
-// [TAMBAHAN] START
+// START
 
 void gambarStart() {
     int baris, kolom;
     getmaxyx(stdscr, baris, kolom);
 
-    const char *teks = "'START!'";
+    const char *teks = "START!";
+
+    attron(COLOR_PAIR(1) | A_BOLD);                                  
+    mvprintw(baris / 2 - 2, (kolom - strlen(WAJAH)) / 2, "%s", WAJAH);
+    attroff(COLOR_PAIR(1) | A_BOLD);
 
     attron(COLOR_PAIR(2) | A_BOLD);
     mvprintw(baris / 2, (kolom - strlen(teks)) / 2, "%s", teks);
@@ -134,7 +148,8 @@ void tampilanStart() {
 
 bool cekTabrakan(Meteor meteor[], Pesawat &p) {
     for (int i = 0; i < MAX_METEOR; i++) {
-        if (meteor[i].aktif && meteor[i].x == p.x && meteor[i].y == p.y) {
+        if (meteor[i].aktif && meteor[i].y == p.y
+            && meteor[i].x >= p.x && meteor[i].x <= p.x + LW - 1) { 
             return true;
         }
     }
@@ -203,8 +218,18 @@ bool mainMenu(int hasil) {
     }
 
     const char *pilihan = "tekan P kalo mau rematch, tekan Q kalo POKE!";
+
+    attron(COLOR_PAIR(2) | A_BOLD);
+    mvprintw(lebar / 2, (tinggi - strlen(judul)) / 2, "%s", judul);
+    attroff(COLOR_PAIR(2) | A_BOLD);
     
     erase();
+
+    const char *muka = (hasil == MENANG) ? WAJAH : WAJAH_KALAH;     
+    attron(COLOR_PAIR(1) | A_BOLD);
+    mvprintw(tinggi / 2 - 3, (lebar - strlen(muka)) / 2, "%s", muka);
+    attroff(COLOR_PAIR(1) | A_BOLD);
+
     mvprintw(tinggi /2 -1, (lebar - strlen(judul)) / 2, "%s", judul);
     mvprintw(tinggi /2, (lebar - strlen(pilihan)) / 2, "%s", pilihan);
     refresh();
@@ -227,8 +252,9 @@ int main() {
     curs_set(0);
     keypad(stdscr, TRUE);
 
-    start_color();                          // [TAMBAHAN]
-    init_pair(2, COLOR_RED, COLOR_BLACK);   // [TAMBAHAN]
+    start_color();       
+    init_pair(1, COLOR_BLUE, COLOR_BLACK);                   
+    init_pair(2, COLOR_RED, COLOR_BLACK);   
 
     tampilanLoading();
     
