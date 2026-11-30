@@ -31,7 +31,7 @@ void gerakPesawat(Pesawat &p, int tombol, int lebar, int tinggi) {
     if (tombol == KEY_RIGHT && p.x < lebar -1) p.x++;
 }
  void gambarPesawat(Pesawat &p) {
-    mvaddch(p.y, p.x, 'A');
+    mvaddch(p.y, p.x, 'U');
  }
 
  //METEOR
@@ -72,11 +72,13 @@ void gerakPesawat(Pesawat &p, int tombol, int lebar, int tinggi) {
  }
 
 void gambarMeteor(Meteor meteor[]) {
+    attron(COLOR_PAIR(2));  
     for (int i= 0; i < MAX_METEOR; i++) {
         if (meteor[i].aktif) {
-            mvprintw(meteor[i].y, meteor[i].x, "O");
+            mvprintw(meteor[i].y, meteor[i].x, "*");
         }
     }
+    attroff(COLOR_PAIR(2));  
 }
 
 //LOADING
