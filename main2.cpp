@@ -200,6 +200,11 @@ bool mainMenu(int hasil) {
     }
 
     const char *pilihan = "tekan P kalo mau rematch, tekan Q kalo POKE!";
+
+    attron(COLOR_PAIR(2) | A_BOLD);
+    mvprintw(lebar / 2, (tinggi - strlen(judul)) / 2, "%s", judul);
+    attroff(COLOR_PAIR(2) | A_BOLD);
+
     
     erase();
     mvprintw(tinggi /2 -1, (lebar - strlen(judul)) / 2, "%s", judul);
